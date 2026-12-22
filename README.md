@@ -1,33 +1,27 @@
-# 🚀 ASG Hourly CPU Monitoring & Owner Alerting
+# ASG Hourly CPU Monitoring & Owner Alerting
 
-Cloud reality check ⚡ VMs consume 30–40% of cloud bills, yet ~35% of compute sits idle. Most workloads hide behind Auto Scaling Groups (EKS, ECS, node groups) where instances are ephemeral—chasing individual VMs is like chasing ghosts.
+A cloud cost-optimization tool that monitors **AWS Auto Scaling Groups** across all active regions and emails each ASG owner an hourly CPU usage report.
 
-## The Problem
-We cannot delete or modify instances without the owner's permission.  
+▶️ [Watch the demo](https://youtu.be/90AloMeLQe8)
 
-## The Solution
-Instead of taking blind action, this script monitors ASG behavior and sends precise hourly metrics to the exact owner who created that specific ASG, empowering them to optimize their own resources.
+## Problem
+Idle compute increases cloud bills, and instances in Auto Scaling Groups are short-lived, so tracking them one by one is impractical. Instances also shouldn't be changed or deleted without the owner's permission.
 
-## ⚙️ How it Works (The Algorithm)
+## Solution
+Monitor at the ASG level and send the metrics to the person who owns it, so owners can optimize their own resources.
 
-### Global Radar
-Scans all active AWS regions to discover every ASG, pulling metadata like capacity limits and owner tags.
+## How It Works
+1. **Discover:** scans active regions for ASGs, their capacity limits and owner tags
+2. **Measure:** collects CPU metrics from CloudWatch
+3. **Classify:** separates **Idle** (0% CPU) from **Empty** (no instances)
+4. **Format:** builds an hourly timeline in IST
+5. **Deliver:** emails an HTML dashboard to each owner through Amazon SES
 
-### True Ownership Routing
-Unlike standard tools, it does not spam admins. It maps each specific ASG to the person responsible for it.
+## Key Features
+- Multi-region ASG discovery
+- Tag-based owner routing, so admins aren't flooded with alerts
+- Read-and-report approach: owners decide what to change
+- Easy-to-read hourly reports with no timezone conversion
 
-### Honest Metrics
-It queries CloudWatch to differentiate between "Idle" (0% CPU) and "Empty" (No instances), ensuring data accuracy.
-
-### No-Math Timeline
-Automatically converts all data into a clean, hourly IST timeline to eliminate timezone confusion for the owners.
-
-### Direct Delivery
-Generates a custom HTML dashboard for each owner and sends it directly to their inbox via Amazon SES.
-
-
-
-
-[📺 Video Demo](https://youtu.be/90AloMeLQe8)
-
-
+## Tech Stack
+AWS Auto Scaling · Amazon CloudWatch · Amazon SES
